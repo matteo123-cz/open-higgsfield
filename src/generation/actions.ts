@@ -64,12 +64,28 @@ async function readStoredCredentials() {
   return decodeCredentials(jar.get(PLATFORM_KEY_COOKIE)?.value);
 }
 
+/** The generation API origin. HF_API_BASE_URL wins when it holds a real
+    http(s) URL; anything else (unset, or a note pasted by mistake) falls back
+    to the platform this studio's catalog targets. */
+const DEFAULT_API_BASE_URL = "https://platform.higgsfield.ai";
+
+function resolveBaseUrl() {
+  const raw = process.env.HF_API_BASE_URL?.trim().replace(/\/+$/, "");
+  if (raw) {
+    try {
+      const { protocol } = new URL(raw);
+      if (protocol === "https:" || protocol === "http:") return raw;
+    } catch {
+      // not a URL — fall through to the default
+    }
+  }
+  return DEFAULT_API_BASE_URL;
+}
+
 async function readCredentials() {
   const stored = await readStoredCredentials();
   if (!stored) throw new MissingCredentialsError();
-  const baseUrl = process.env.HF_API_BASE_URL;
-  if (!baseUrl) throw new Error("Missing HF_API_BASE_URL");
-  return { ...stored, baseUrl };
+  return { ...stored, baseUrl: resolveBaseUrl() };
 }
 
 function parseRequestIds(data: unknown): string[] {
