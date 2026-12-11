@@ -46,10 +46,18 @@ export function toAuthorizationHeader(apiKey: string): string {
   return `Key ${requireIdAndSecret(apiKey)}`;
 }
 
+/** Keys are pasted from docs that show `Authorization: Key id:secret`, so strip
+    the scheme word and any wrapping quotes a copy-paste brings along. */
 function requireIdAndSecret(apiKey: string): string {
-  const colon = apiKey.indexOf(":");
-  if (colon <= 0 || colon === apiKey.length - 1) {
+  const cleaned = apiKey
+    .trim()
+    .replace(/^["']+|["']+$/g, "")
+    .replace(/^Key\s+/i, "")
+    .replace(/^["']+|["']+$/g, "")
+    .trim();
+  const colon = cleaned.indexOf(":");
+  if (colon <= 0 || colon === cleaned.length - 1) {
     throw new Error("API key must be id:secret");
   }
-  return apiKey;
+  return cleaned;
 }
