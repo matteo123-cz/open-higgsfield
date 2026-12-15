@@ -6,6 +6,7 @@ import { grokImagineVideo15 } from "./grok-imagine-video-1.5";
 import { happyHorse1 } from "./happy-horse-1";
 import { happyHorse11 } from "./happy-horse-1.1";
 import { ideogram4 } from "./ideogram-4";
+import { kling45Preview } from "./kling-4.5-preview";
 import { kling25 } from "./kling-2.5";
 import { kling26 } from "./kling-2.6";
 import {
@@ -37,6 +38,7 @@ import { wan3Prime } from "./wan-3-prime";
 import { zImageTurbo } from "./z-image-turbo";
 
 export const MODELS: readonly ModelEntry[] = [
+  kling45Preview,
   soul2,
   soulCinema,
   seedance25,
