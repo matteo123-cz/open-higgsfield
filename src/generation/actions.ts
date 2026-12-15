@@ -67,7 +67,7 @@ async function readStoredCredentials() {
 /** The generation API origin. HF_API_BASE_URL wins when it holds a real
     http(s) URL; anything else (unset, or a note pasted by mistake) falls back
     to the platform this studio's catalog targets. */
-const DEFAULT_API_BASE_URL = "https://platform.higgsfield.ai";
+const DEFAULT_API_BASE_URL = "https://api.higgsfield.ai";
 
 function resolveBaseUrl() {
   const raw = process.env.HF_API_BASE_URL?.trim().replace(/\/+$/, "");
